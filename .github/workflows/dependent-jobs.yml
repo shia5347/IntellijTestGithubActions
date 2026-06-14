@@ -1,0 +1,34 @@
+name: my-first-github-actions
+run-name: ${{github.actor}} is learning Github Actions
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: print-build
+        run: | 
+          echo "building..."
+          sleep 4
+          echo "Done"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: print-test
+        run: |
+          echo "testing..."
+          sleep 4
+          echo "Done"
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: print-deploying
+        run: |
+          echo "deploying..."
+          sleep 4
+          echo "Done" 
+
